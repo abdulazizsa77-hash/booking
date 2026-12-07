@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <title>حجز جلسة إرشادية — خبير المشاركة المجتمعية</title>
+  <meta name="description" content="احجز جلستك الإرشادية في برنامج خبير المشاركة المجتمعية: من السبت إلى الخميس، من 6 إلى 9 مساءً، 30 دقيقة عبر Google Meet.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --card: #ffffff;
+      --ink: #1f2d2b;
+      --muted: #5f6f6c;
+      --soft: #8a9794;
+      --line: #e3e9e7;
+      --brand: #0f766e;
+      --brand-700: #0b5e58;
+      --brand-50: #e8f4f2;
+      --brand-100: #d2ebe7;
+      --ok: #137a4c;
+      --ok-50: #e9f6ef;
+      --danger: #b42318;
+      --danger-50: #fdeeec;
+      --radius: 18px;
+      --shadow: 0 1px 2px rgba(16, 40, 36, .04), 0 6px 24px rgba(16, 40, 36, .06);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100vh; min-height: 100dvh; }
+    body {
+      font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    [hidden] { display: none !important; }
+
+    .wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 40px; }
+
+    /* ---------- Header ---------- */
+    .hero {
+      background: linear-gradient(160deg, var(--brand) 0%, var(--brand-700) 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 13px;
+      background: rgba(255, 255, 255, .16);
+      border: 1px solid rgba(255, 255, 255, .25);
+      padding: 2px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(20px, 4.6vw, 27px); line-height: 1.5; font-weight: 700; }
+    .hero p { margin: 0; opacity: .92; font-size: 15px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .hero-meta span {
+      font-size: 13px;
+      background: rgba(255, 255, 255, .12);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* ---------- Cards ---------- */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .step-num {
+      width: 28px; height: 28px; flex: none;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      background: var(--brand-50);
+      color: var(--brand);
+      font-weight: 700; font-size: 14px;
+    }
+    .step-head h2 { margin: 0; font-size: 18px; font-weight: 600; }
+    .step-head .sub { margin-inline-start: auto; color: var(--muted); font-size: 14px; }
+
+    /* ---------- Day strip ---------- */
+    .day-strip {
+      display: flex; gap: 8px;
+      overflow-x: auto;
+      padding: 2px 2px 10px;
+      scroll-snap-type: x proximity;
+      scrollbar-width: thin;
+    }
+    .day-chip {
+      flex: none;
+      scroll-snap-align: start;
+      min-width: 70px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      border-radius: 14px;
+      padding: 8px 6px;
+      text-align: center;
+      cursor: pointer;
+      font: inherit;
+      color: var(--ink);
+      transition: border-color .15s, background .15s, transform .15s;
+    }
+    .day-chip:hover { border-color: var(--brand-100); }
+    .day-chip .dname { display: block; font-size: 12px; color: var(--muted); }
+    .day-chip .dnum { display: block; font-size: 20px; font-weight: 700; line-height: 1.3; }
+    .day-chip .dmon { display: block; font-size: 12px; color: var(--muted); }
+    .day-chip.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .day-chip.active .dname, .day-chip.active .dmon { color: rgba(255, 255, 255, .85); }
+
+    /* ---------- Fields ---------- */
+    .field { display: block; margin-top: 14px; }
+    .field > span.lbl { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+    .req { color: var(--danger); }
+    .opt { color: var(--soft); font-weight: 400; font-size: 13px; }
+    input[type="text"], input[type="email"], input[type="date"], textarea {
+      width: 100%;
+      font: inherit;
+      font-size: 16px; /* يمنع التكبير التلقائي في iOS */
+      color: var(--ink);
+      background: #fbfdfc;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 14px;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input[type="email"] { direction: ltr; text-align: right; }
+    textarea { min-height: 100px; resize: vertical; }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 4px var(--brand-50);
+      background: #fff;
+    }
+    .field.invalid input, .field.invalid textarea { border-color: var(--danger); }
+    .field-error { display: none; color: var(--danger); font-size: 13px; margin-top: 4px; }
+    .field.invalid .field-error { display: block; }
+    .hint { color: var(--soft); font-size: 12px; margin-top: 4px; text-align: left; }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    /* ---------- Slots ---------- */
+    .slots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 560px) { .slots { grid-template-columns: repeat(3, 1fr); } }
+
+    .slot {
+      font: inherit;
+      text-align: start;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex; flex-direction: column; gap: 4px;
+      transition: border-color .15s, background .15s, box-shadow .15s;
+    }
+    .slot .t { font-weight: 600; font-size: 15px; }
+    .slot .s { font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
+    .slot .s::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+    .slot.available .s { color: var(--ok); }
+    .slot.available:hover { border-color: var(--brand-100); background: #fbfefd; }
+    .slot.selected { border-color: var(--brand); background: var(--brand-50); box-shadow: 0 0 0 3px var(--brand-50); }
+    .slot.selected .s { color: var(--brand); }
+    .slot:disabled { cursor: not-allowed; background: #f3f5f5; color: var(--soft); border-style: dashed; }
+    .slot:disabled .s { color: var(--soft); }
+    .slot:focus-visible, .day-chip:focus-visible, .btn:focus-visible {
+      outline: 3px solid var(--brand-100); outline-offset: 2px;
+    }
+
+    .skeleton {
+      height: 70px; border-radius: 14px;
+      background: linear-gradient(90deg, #eef2f1 25%, #f7f9f9 50%, #eef2f1 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s infinite linear;
+    }
+    @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+    .empty, .notice {
+      text-align: center;
+      color: var(--muted);
+      background: #f8faf9;
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+      padding: 22px 16px;
+      font-size: 15px;
+    }
+    .notice.error { color: var(--danger); background: var(--danger-50); border-color: #f5c7c1; }
+
+    .legend { display: flex; gap: 16px; margin-top: 14px; font-size: 13px; color: var(--muted); }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-inline-end: 6px; vertical-align: middle; }
+
+    .selected-pill {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--brand-50);
+      border: 1px solid var(--brand-100);
+      color: var(--brand-700);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+    }
+    .selected-pill.empty-pill { background: #f8faf9; border-color: var(--line); color: var(--muted); }
+
+    /* ---------- Alerts & Buttons ---------- */
+    .alert { margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: 14px; }
+    .alert.error { background: var(--danger-50); color: var(--danger); border: 1px solid #f5c7c1; }
+
+    .btn {
+      font: inherit; font-weight: 600; font-size: 16px;
+      width: 100%;
+      margin-top: 18px;
+      padding: 13px 18px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--brand);
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      transition: background .15s, opacity .15s;
+    }
+    .btn:hover { background: var(--brand-700); }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+    .btn.secondary { background: var(--brand-50); color: var(--brand-700); }
+    .btn.secondary:hover { background: var(--brand-100); }
+    .btn.link { background: transparent; color: var(--brand); width: auto; margin: 8px auto 0; padding: 6px 10px; font-size: 14px; }
+
+    .spinner {
+      width: 18px; height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, .4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ---------- Success ---------- */
+    .success { text-align: center; padding-top: 30px; }
+    .check {
+      width: 64px; height: 64px; margin: 0 auto 12px;
+      border-radius: 50%;
+      background: var(--ok-50);
+      display: grid; place-items: center;
+    }
+    .success h2 { margin: 0 0 6px; font-size: 22px; }
+    .success .lead { color: var(--muted); margin: 0 0 20px; }
+    .summary { text-align: start; background: #f8faf9; border: 1px solid var(--line); border-radius: 14px; margin: 0; padding: 4px 0; }
+    .summary div { display: flex; gap: 12px; padding: 11px 16px; border-bottom: 1px solid var(--line); }
+    .summary div:last-child { border-bottom: 0; }
+    .summary dt { color: var(--muted); min-width: 110px; flex: none; }
+    .summary dd { margin: 0; font-weight: 600; word-break: break-word; }
+    .summary a { color: var(--brand); direction: ltr; unicode-bidi: embed; }
+    .link-note { margin-top: 6px; font-size: 13px; font-weight: 500; color: #7a5600; background: #fff8e6; border: 1px solid #f3dfa6; border-radius: 8px; padding: 6px 10px; }
+    .mail-note { font-size: 14px; color: var(--muted); margin-top: 16px; }
+    .mail-note.warn { color: #9a6700; }
+
+    footer { text-align: center; color: var(--soft); font-size: 13px; margin-top: 8px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <span class="badge">برنامج خبير المشاركة المجتمعية</span>
+    <h1>حجز جلسة إرشادية — برنامج خبير المشاركة المجتمعية</h1>
+    <p>اختر اليوم والموعد المناسبين لك، ثم أدخل بياناتك لتأكيد الحجز. مدة كل جلسة <strong>30 دقيقة</strong>، والجلسات متاحة من السبت إلى الخميس.</p>
+    <div class="hero-meta">
+      <span>⏱ 30 دقيقة لكل جلسة</span>
+      <span>📅 من السبت إلى الخميس</span>
+      <span>🕕 من 6:00 م إلى 9:00 م</span>
+      <span>🌍 بتوقيت الرياض</span>
+    </div>
+  </header>
+
+  <!-- ========== Booking view ========== -->
+  <section id="bookingView">
+
+    <div class="card">
+      <div class="step-head">
+        <span class="step-num">1</span>
+        <h2>اختر التاريخ</h2>
+      </div>
+      <div class="day-strip" id="dayStrip" aria-label="الأيام القادمة"></div>
+      <label class="field">
+        <span class="lbl">أو اختر تاريخاً آخر</span>
+        <input type="date" id="dateInput">
+      </label>
+    </div>
+
+    <div class="card">
+      <div class="step-head">
+        <span class="step-num">2</span>
+        <h2>اختر الموعد</h2>
+        <span class="sub" id="slotsDate"></span>
+      </div>
+      <div id="slotsArea" aria-live="polite">
+        <div class="empty">اختر تاريخاً لعرض المواعيد المتاحة.</div>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--ok)"></i>متاح</span>
+        <span><i style="background:var(--soft)"></i>غير متاح</span>
+      </div>
+    </div>
+
+    <form class="card" id="bookingForm" novalidate>
+      <div class="step-head">
+        <span class="step-num">3</span>
+        <h2>بياناتك</h2>
+      </div>
+
+      <div class="selected-pill empty-pill" id="selectedPill">لم يتم اختيار موعد بعد</div>
+
+      <label class="field" id="f-name">
+        <span class="lbl">الاسم الكامل <span class="req">*</span></span>
+        <input type="text" id="name" name="name" maxlength="100" autocomplete="name" required>
+        <span class="field-error">يُرجى إدخال الاسم الكامل.</span>
+      </label>
+
+      <label class="field" id="f-email">
+        <span class="lbl">البريد الإلكتروني <span class="req">*</span></span>
+        <input type="email" id="email" name="email" maxlength="254" autocomplete="email" inputmode="email" required placeholder="name@example.com">
+        <span class="field-error">يُرجى إدخال بريد إلكتروني صحيح.</span>
+      </label>
+
+      <label class="field" id="f-notes">
+        <span class="lbl">محور الجلسة / ملاحظات <span class="opt">(اختياري)</span></span>
+        <textarea id="notes" name="notes" maxlength="1000" placeholder="ما الموضوع الذي تودّ مناقشته؟"></textarea>
+        <div class="hint"><span id="notesCount">0</span> / 1000</div>
+      </label>
+
+      <!-- Honeypot: يبقى فارغاً للمستخدمين الحقيقيين -->
+      <div class="hp" aria-hidden="true">
+        <label>Website <input type="text" id="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <div class="alert error" id="formAlert" role="alert" hidden></div>
+
+      <button type="submit" class="btn" id="submitBtn" disabled>
+        <span id="submitText">تأكيد الحجز</span>
+      </button>
+    </form>
+  </section>
+
+  <!-- ========== Success view ========== -->
+  <section id="successView" hidden>
+    <div class="card success">
+      <div class="check" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#137a4c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      </div>
+      <h2>تم تأكيد حجزك بنجاح</h2>
+      <p class="lead">نتطلع إلى لقائك. إليك ملخص الجلسة:</p>
+
+      <dl class="summary">
+        <div><dt>الاسم</dt><dd id="s-name"></dd></div>
+        <div><dt>البريد الإلكتروني</dt><dd id="s-email" dir="ltr" style="text-align:right"></dd></div>
+        <div><dt>التاريخ</dt><dd id="s-date"></dd></div>
+        <div><dt>الوقت</dt><dd id="s-time"></dd></div>
+        <div><dt>المدة</dt><dd id="s-duration"></dd></div>
+        <div><dt>رابط الاجتماع</dt><dd id="s-link"></dd></div>
+      </dl>
+
+      <p class="mail-note" id="mailNote"></p>
+      <button type="button" class="btn secondary" id="againBtn">حجز جلسة أخرى</button>
+    </div>
+  </section>
+
+  <footer>جميع الأوقات بتوقيت الرياض (GMT+3)</footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var AR_DAYS = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  var AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+                   'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  var EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[A-Za-z]{2,}$/;
+
+  // رابط الخادم (Google Apps Script)
+  var API_URL = 'https://script.google.com/macros/s/AKfycbzWW9JqUjERNBOG-1aKjkUNn3dZZHCBxoaQZ-ZZPCKEsHivyVICrq2nfolg3LDoEqF_/exec';
+
+  // قيم افتراضية تُحدَّث من الخادم عند التحميل
+  var MIN_DATE = riyadhToday();
+  var MAX_DATE = addDays(MIN_DATE, 60);
+  var MINUTES = 30;
+  var WORKING_DAYS = [6, 0, 1, 2, 3, 4];
+
+  function riyadhToday() { return new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(0, 10); }
+
+  // ---------- API ----------
+  function apiGet(params) {
+    var qs = Object.keys(params).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]); }).join('&');
+    return fetch(API_URL + '?' + qs, { method: 'GET', credentials: 'omit', cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  }
+  function apiPost(data) {
+    return fetch(API_URL, {
+      method: 'POST',
+      credentials: 'omit',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(data)
+    }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  }
+  function isWorkingDay(s) { return WORKING_DAYS.indexOf(parseYMD(s).getUTCDay()) !== -1; }
+
+  var state = { date: null, dateLabel: '', slotIndex: null, slotLabel: '', reqId: 0, submitting: false };
+
+  function $(id) { return document.getElementById(id); }
+
+  // ---------- Date helpers (UTC-based to avoid timezone drift) ----------
+  function parseYMD(s) { var p = s.split('-').map(Number); return new Date(Date.UTC(p[0], p[1] - 1, p[2])); }
+  function toYMD(d) { return d.toISOString().slice(0, 10); }
+  function addDays(s, n) { var d = parseYMD(s); d.setUTCDate(d.getUTCDate() + n); return toYMD(d); }
+  function arabicDate(s) {
+    var d = parseYMD(s);
+    return AR_DAYS[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + AR_MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+  }
+
+  // ---------- Init ----------
+  function init() {
+    var input = $('dateInput');
+    input.addEventListener('change', function () { if (input.value) selectDate(input.value); });
+    applyDateLimits();
+
+    apiGet({ action: 'config' }).then(function (cfg) {
+      if (cfg && cfg.ok) {
+        MIN_DATE = cfg.minDate;
+        MAX_DATE = cfg.maxDate;
+        MINUTES = Number(cfg.sessionMinutes) || MINUTES;
+        if (cfg.workingDays && cfg.workingDays.length) WORKING_DAYS = cfg.workingDays.map(Number);
+        applyDateLimits();
+      }
+    }).catch(function () { /* نكمل بالقيم الافتراضية */ });
+
+    $('bookingForm').addEventListener('submit', onSubmit);
+    $('notes').addEventListener('input', function () { $('notesCount').textContent = this.value.length; });
+    ['name', 'email'].forEach(function (id) {
+      $(id).addEventListener('input', function () { $('f-' + id).classList.remove('invalid'); });
+    });
+    $('againBtn').addEventListener('click', resetForAnother);
+  }
+
+  function applyDateLimits() {
+    var input = $('dateInput');
+    input.min = MIN_DATE;
+    input.max = MAX_DATE;
+    buildDayStrip();
+    if (state.date) {
+      var chips = document.querySelectorAll('.day-chip');
+      for (var i = 0; i < chips.length; i++) {
+        var active = chips[i].getAttribute('data-date') === state.date;
+        chips[i].classList.toggle('active', active);
+      }
+    }
+  }
+
+  function buildDayStrip() {
+    var strip = $('dayStrip');
+    strip.innerHTML = '';
+    for (var i = 0; i < 14; i++) {
+      var ymd = addDays(MIN_DATE, i);
+      if (ymd > MAX_DATE) break;
+      if (!isWorkingDay(ymd)) continue;
+      var d = parseYMD(ymd);
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'day-chip';
+      b.setAttribute('data-date', ymd);
+      b.setAttribute('aria-label', arabicDate(ymd));
+      b.innerHTML =
+        '<span class="dname">' + (i === 0 ? 'اليوم' : i === 1 ? 'غداً' : AR_DAYS[d.getUTCDay()]) + '</span>' +
+        '<span class="dnum">' + d.getUTCDate() + '</span>' +
+        '<span class="dmon">' + AR_MONTHS[d.getUTCMonth()] + '</span>';
+      b.addEventListener('click', (function (val) { return function () { selectDate(val); }; })(ymd));
+      strip.appendChild(b);
+    }
+  }
+
+  // ---------- Date selection ----------
+  function selectDate(ymd) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(ymd) || ymd < MIN_DATE || ymd > MAX_DATE) {
+      $('dateInput').value = state.date || '';
+      showSlotsMessage(ymd < MIN_DATE ? 'لا يمكن اختيار تاريخ سابق.' : 'هذا التاريخ خارج فترة الحجز المتاحة.', true);
+      return;
+    }
+    if (!isWorkingDay(ymd)) {
+      $('dateInput').value = state.date || '';
+      clearSlot();
+      showSlotsMessage('الجلسات متاحة من السبت إلى الخميس فقط. يُرجى اختيار يوم آخر.', true);
+      return;
+    }
+    state.date = ymd;
+    state.dateLabel = arabicDate(ymd);
+    clearSlot();
+    $('dateInput').value = ymd;
+    $('slotsDate').textContent = state.dateLabel;
+
+    var chips = document.querySelectorAll('.day-chip');
+    for (var i = 0; i < chips.length; i++) {
+      var active = chips[i].getAttribute('data-date') === ymd;
+      chips[i].classList.toggle('active', active);
+      chips[i].setAttribute('aria-pressed', active ? 'true' : 'false');
+    }
+    loadSlots();
+  }
+
+  // ---------- Availability ----------
+  function loadSlots() {
+    var id = ++state.reqId;
+    var area = $('slotsArea');
+    var html = '<div class="slots" aria-busy="true">';
+    for (var i = 0; i < 6; i++) html += '<div class="skeleton"></div>';
+    area.innerHTML = html + '</div><p class="sr" style="text-align:center;color:var(--muted);font-size:14px;margin:12px 0 0">جارٍ التحقق من المواعيد المتاحة…</p>';
+
+    apiGet({ action: 'availability', date: state.date })
+      .then(function (res) { if (id === state.reqId) renderSlots(res); })
+      .catch(function () {
+        if (id === state.reqId) showSlotsMessage('تعذّر الاتصال بالخادم. تحقّق من اتصالك ثم أعد المحاولة.', true, true);
+      });
+  }
+
+  function renderSlots(res) {
+    if (!res || !res.ok) {
+      showSlotsMessage((res && res.message) || 'تعذّر تحميل المواعيد.', true, true);
+      return;
+    }
+    var area = $('slotsArea');
+    area.innerHTML = '';
+    var grid = document.createElement('div');
+    grid.className = 'slots';
+    grid.setAttribute('role', 'group');
+    grid.setAttribute('aria-label', 'المواعيد المتاحة');
+
+    var anyAvailable = false;
+    res.slots.forEach(function (slot) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'slot ' + (slot.available ? 'available' : 'unavailable');
+      b.disabled = !slot.available;
+      b.setAttribute('aria-pressed', 'false');
+
+      var t = document.createElement('span'); t.className = 't'; t.textContent = slot.label;
+      var s = document.createElement('span'); s.className = 's'; s.textContent = slot.available ? 'متاح' : 'غير متاح';
+      b.appendChild(t); b.appendChild(s);
+
+      if (slot.available) {
+        anyAvailable = true;
+        b.addEventListener('click', function () { chooseSlot(slot.index, slot.label, b); });
+      }
+      grid.appendChild(b);
+    });
+    area.appendChild(grid);
+
+    if (!anyAvailable) {
+      var n = document.createElement('div');
+      n.className = 'notice';
+      n.style.marginTop = '12px';
+      n.textContent = 'لا توجد مواعيد متاحة في هذا اليوم. جرّب يوماً آخر.';
+      area.appendChild(n);
+    }
+  }
+
+  function showSlotsMessage(msg, isError, withRetry) {
+    var area = $('slotsArea');
+    area.innerHTML = '';
+    var box = document.createElement('div');
+    box.className = 'notice' + (isError ? ' error' : '');
+    box.textContent = msg;
+    if (withRetry && state.date) {
+      var r = document.createElement('button');
+      r.type = 'button'; r.className = 'btn link'; r.textContent = 'إعادة المحاولة';
+      r.addEventListener('click', loadSlots);
+      box.appendChild(document.createElement('br'));
+      box.appendChild(r);
+    }
+    area.appendChild(box);
+  }
+
+  function chooseSlot(index, label, btn) {
+    state.slotIndex = index;
+    state.slotLabel = label;
+    var all = document.querySelectorAll('.slot');
+    for (var i = 0; i < all.length; i++) {
+      all[i].classList.remove('selected');
+      all[i].setAttribute('aria-pressed', 'false');
+    }
+    btn.classList.add('selected');
+    btn.setAttribute('aria-pressed', 'true');
+    updateSelection();
+  }
+
+  function clearSlot() {
+    state.slotIndex = null;
+    state.slotLabel = '';
+    updateSelection();
+  }
+
+  function updateSelection() {
+    var pill = $('selectedPill');
+    if (state.slotIndex === null) {
+      pill.className = 'selected-pill empty-pill';
+      pill.textContent = 'لم يتم اختيار موعد بعد';
+      $('submitBtn').disabled = true;
+    } else {
+      pill.className = 'selected-pill';
+      pill.textContent = '📅 ' + state.dateLabel + ' — ' + state.slotLabel + ' (' + MINUTES + ' دقيقة)';
+      $('submitBtn').disabled = state.submitting;
+    }
+  }
+
+  // ---------- Submit ----------
+  function validate() {
+    var ok = true;
+    var name = $('name').value.trim();
+    var email = $('email').value.trim();
+    $('f-name').classList.toggle('invalid', name.length < 2);
+    $('f-email').classList.toggle('invalid', !EMAIL_RE.test(email) || email.length > 254);
+    if (name.length < 2) ok = false;
+    if (!EMAIL_RE.test(email) || email.length > 254) ok = false;
+    if (state.slotIndex === null) {
+      showAlert('يُرجى اختيار موعد متاح أولاً.');
+      ok = false;
+    }
+    if (!ok) {
+      var firstInvalid = document.querySelector('.field.invalid input');
+      if (firstInvalid) firstInvalid.focus();
+    }
+    return ok;
+  }
+
+  function onSubmit(e) {
+    e.preventDefault();
+    if (state.submitting) return;
+    hideAlert();
+    if (!validate()) return;
+
+    setSubmitting(true);
+    apiPost({
+      action: 'book',
+      form: {
+        name: $('name').value.trim(),
+        email: $('email').value.trim(),
+        notes: $('notes').value.trim(),
+        date: state.date,
+        slotIndex: state.slotIndex,
+        website: $('website').value
+      }
+    }).then(onBooked).catch(function () {
+      setSubmitting(false);
+      showAlert('تعذّر إرسال الطلب. تحقّق من اتصالك ثم أعد المحاولة.');
+    });
+  }
+
+  function onBooked(res) {
+    setSubmitting(false);
+    if (!res || !res.ok) {
+      showAlert((res && res.message) || 'تعذّر إتمام الحجز.');
+      if (res && res.errors) {
+        if (res.errors.name) $('f-name').classList.add('invalid');
+        if (res.errors.email) $('f-email').classList.add('invalid');
+      }
+      if (res && (res.code === 'SLOT_TAKEN' || res.errors && res.errors.slot)) {
+        clearSlot();
+        loadSlots();
+      }
+      return;
+    }
+    showSuccess(res.booking);
+  }
+
+  function setSubmitting(on) {
+    state.submitting = on;
+    var btn = $('submitBtn');
+    btn.disabled = on || state.slotIndex === null;
+    btn.innerHTML = '';
+    if (on) {
+      var sp = document.createElement('span'); sp.className = 'spinner'; btn.appendChild(sp);
+    }
+    var t = document.createElement('span');
+    t.textContent = on ? 'جارٍ تأكيد الحجز…' : 'تأكيد الحجز';
+    btn.appendChild(t);
+  }
+
+  function showAlert(msg) { var a = $('formAlert'); a.textContent = msg; a.hidden = false; }
+  function hideAlert() { $('formAlert').hidden = true; }
+
+  // ---------- Success ----------
+  function showSuccess(b) {
+    $('s-name').textContent = b.name;
+    $('s-email').textContent = b.email;
+    $('s-date').textContent = b.dateLabel;
+    $('s-time').textContent = b.timeLabel + ' (بتوقيت الرياض)';
+    $('s-duration').textContent = b.durationMinutes + ' دقيقة';
+
+    var linkCell = $('s-link');
+    linkCell.innerHTML = '';
+    if (/^https:\/\//i.test(b.meetingLink || '')) {
+      var a = document.createElement('a');
+      a.href = b.meetingLink; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = b.meetingLink;
+      linkCell.appendChild(a);
+    } else {
+      linkCell.textContent = b.meetingLink || 'سيتم إرساله لاحقاً';
+    }
+    if (b.meetingLinkNote) {
+      var ln = document.createElement('div');
+      ln.className = 'link-note';
+      ln.textContent = b.meetingLinkNote;
+      linkCell.appendChild(ln);
+    }
+
+    var note = $('mailNote');
+    if (b.emailSent) {
+      note.className = 'mail-note';
+      note.textContent = 'أرسلنا رسالة تأكيد بالتفاصيل إلى بريدك الإلكتروني، وأُضيفت الجلسة إلى التقويم.';
+    } else {
+      note.className = 'mail-note warn';
+      note.textContent = 'تم تثبيت الحجز، لكن تعذّر إرسال رسالة التأكيد. يُرجى الاحتفاظ بهذه التفاصيل.';
+    }
+
+    $('bookingView').hidden = true;
+    $('successView').hidden = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function resetForAnother() {
+    $('notes').value = '';
+    $('notesCount').textContent = '0';
+    hideAlert();
+    $('successView').hidden = true;
+    $('bookingView').hidden = false;
+    clearSlot();
+    if (state.date) loadSlots();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
