@@ -1,2 +1,6 @@
 # booking
-Mentoring session booking page - Community Engagemen Expert program
+
+صفحة حجز الجلسات الإرشادية — برنامج خبير المشاركة المجتمعية.
+
+- الصفحة: https://abdulazizsa77-hash.github.io/booking/
+- الصفحة ثابتة (HTML فقط) ولا تخزّن أي بيانات؛ الحجوزات تُرسل مباشرة إلى Google Apps Script وتُحفظ في تقويم المرشد.
